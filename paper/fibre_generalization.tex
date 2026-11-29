@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdftitle={Surjectivity throughout Gallagher's canonical family and fibres of two maps of Gao}}
+\hypersetup{pdfauthor={kjh-32c}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}\newcommand{\Specf}{\operatorname{Spec}_{\rm fib}}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Surjectivity throughout Gallagher's canonical family\\[3pt]
+and fibres of two maps of Gao}\\[8pt]
+{\normalsize\texttt{kjh-32c}}\\[3pt]
+{\small Research draft \(\cdot\) 30 November 2026}
+\end{center}
+\begin{abstract}\noindent
+Gallagher's displayed three-dimensional Keller maps of geometric degree \(n\)
+are surjective over \(\C\) exactly when \(n\ge5\). For \(n\ge9\) every fibre
+away from the first-coordinate boundary contains at least \(n-8\) points.
+A first-order differential identity removes the two high-degree terms of
+the inverse polynomial and leaves a quartic. Three coefficients certify
+each of the four smaller positive cases. For a second explicit rational
+seed we determine every possible fibre size at every degree. The complex
+spectra of Gao's \(F_4,F_6\) are respectively \(\{0,1,2,3,5\}\) and
+\(\{0,1,2,3,4,6\}\). We also determine every boundary fibre of \(F_7\).
+\end{abstract}
+
+\section{The canonical seed in every degree}
+We count distinct complex preimages. In all formulas \(n\) denotes the
+geometric degree, independent of the total degrees of the coordinate
+polynomials. Use Gallagher's displayed seed of degree \(d=n-1\) with both
+normalization constants set to \(1\) \cite{gallagher}. Its primitive with
+zero constant term is, for \(n\ge3\),
+\[
+ f_n(t)=t^{n-1}\left(\frac{1}{n-1}-\frac{t}{n}\right)
+       +\left(-1+\frac{2}{n(n-1)}\right)t^3
+       +\left(1-\frac{3}{n(n-1)}\right)t^2 .
+\]
+This follows by integrating \(2t-3t^2+t(1-t)(t^{d-2}-6/(d(d+1)))\)
+for \(d\ge3\). At \(d=2\) the same expression gives \(2t-3t^2\).
+The consecutive powers in this formula can coincide in small degrees.
+\begin{theorem}\label{th:canonical}
+The associated map \(\A^3_{\C}\to\A^3_{\C}\) is surjective for every
+\(n\ge5\). For \(n=3,4\) it omits an explicit output. For \(n\ge9\) and
+\(c\ne0\) every fibre above \((c,B,A)\) has at least \(n-8\) points.
+\end{theorem}
+Gallagher constructs the maps and gives the generic degree. A subsequent
+public research packet on this very seed states surjectivity in every odd
+degree \(n\ge5\) and in even degrees \(6\) through \(26\) \cite{packet}.
+The uniform estimate below covers all even degrees. A July 20 note
+already uses differential cancellation and a squared remainder for
+another displayed sequence, with high term \(u^2(u-1)^{n-2}\) and a
+quintic certificate \cite{other}. The contribution here is the result
+for Gallagher's specified coefficients, its quartic bound and the formal
+verification. Section~2 treats the entire boundary.
+
+\begin{lemma}\label{l:block}
+Suppose \(P=t^s L+S\) has degree \(n\), where \(L,S\in\C[t]\).
+If \(W=tLS'-(sL+tL')S\ne0\), then the number of simple roots of \(P\)
+is at least \(n-2\deg W\).
+\end{lemma}
+\begin{proof}
+The identity \(tLP'-(sL+tL')P=W\) implies \(\gcd(P,P')\mid W\).
+A root of multiplicity \(j\ge2\) contributes \(j-1\) to the degree of
+this gcd. The inequality \(j\le2(j-1)\) bounds the total multiplicity
+of all nonsimple roots by \(2\deg W\).
+\end{proof}
+Apply the lemma to \(P=f_n+at+b\), \(s=n-1\), \(L=1/(n-1)-t/n\)
+and \(S=f_n-t^{n-1}L+at+b\). For \(n\ge9\) the leading coefficient of
+\(W\) is \((3-n)[t]L\,[t^3]S\ne0\). Its degree is four for every
+\((a,b)\). This gives the bound in Theorem~\ref{th:canonical}.
+
+One can distinguish the two inverse polynomial formulas explicitly.
+For \(n\ge8\) the fifth derivative of \(f_n\) has two distinct roots.
+For the sequence in \cite{other}, translate \(u=t+1\); its fifth
+derivative is proportional to that of \(t^{n-2}(t+1)^2\). This is
+\(t^{n-7}\) times a quadratic with nonzero constant and discriminant:
+writing \(h_j=j(j-1)\cdots(j-4)\), one has
+\(h_{n-1}^2/(h_n h_{n-2})=1+5/[n(n-6)]\).
+It therefore has three distinct roots. An affine change in the inverse
+variable, rescaling, and addition of a polynomial of degree at most four
+preserve this root count.
+
+\newpage
+\section{Small degrees and the actual polynomial map}
+For a nonconstant \(P\) in characteristic zero, \(P\mid (P')^2\)
+over \(\C\) if and only if every root of \(P\) is multiple. Let \(r_j\)
+be the coefficient of \(t^j\) in the remainder of \((P')^2\) modulo
+\(P=f_n+at+b\). Direct Euclidean division over \(\Q[a,b]\) gives the
+following constant identities, each valid for all \(a,b\).
+\begin{center}
+\begin{tabular}{r@{\quad}rrrr}
+\toprule \(n\)&\multicolumn{1}{c}{\(U\)}&\multicolumn{1}{c}{\(V\)}
+&\multicolumn{1}{c}{\(W\)}&\multicolumn{1}{c}{\(U r_{n-1}+V r_{n-2}+W r_{n-3}\)}\\
+\midrule
+5&60800&72000&96000&108317\\
+6&$-3125$&$-5000$&$-6250$&48444\\
+7&2286144&3175200&3810240&54871009\\
+8&$-1647086$&$-2117682$&$-2470629$&240077\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every last-column entry is nonzero. The two smaller degrees give
+\[
+ n=3:\quad P_{-1/3,\,1/27}=-(t-1/3)^3,\qquad
+ n=4:\quad P_{1,\,-1}=-\tfrac14(t^2+t-2)^2 .
+\]
+Both choices give omitted outputs with \(c=1\) and \((B,A)=(-a,b)\).
+
+For clarity, we justify the connection with the three original coordinates.
+For any normalized primitive \(f\) with
+\(f(0)=f'(0)=f(1)=0\), \(f'(1)=-1\), write
+\[
+ p=f',\quad q=tp-f,\quad \kappa=f''(1)\ne-2,\quad
+ s=-\frac{1+\kappa}{2+\kappa},\quad
+ u=1+xy,\quad \gamma=1+sxy+x^2z,\quad w=\gamma u.
+\]
+In target order \((C,B,A)\), Gallagher's polynomial map is the extension of
+\[
+ \left(x\gamma,\ \frac{1+p(w)/\gamma}{x},\
+                 \frac{u+q(w)/\gamma^2}{x^2}\right).
+\]
+The permutation of the outputs fixes the first-coordinate convention in this
+paper. On \(C=c\ne0\), a fibre is in bijection with the simple roots of
+\(P=f-cBt+c^2 A\). The equations yield
+\(\gamma=cB-p(w)=-P'(w)\), \(P(w)=0\). Conversely a simple root gives
+\(x=c/\gamma,\ u=w/\gamma,\ y=(u-1)/x,\ z=(\gamma-1-sxy)/x^2\).
+The choices of \(a=-cB,\ b=c^2 A\) range independently at \(c=1\).
+
+On \(x=0\), the outputs \((B,A)\) are
+\[
+ \left(-\frac{y}{\kappa+2},\ (\kappa+2)z+\eta y^2\right),\qquad
+ \eta=\kappa s+\tfrac12(\kappa+f'''(1))(1+s)^2
+          -2s\kappa(1+s)-3s^2 .
+\]
+Expansion through \(x^2\) proves the displayed formulas, using
+\(q(1)=-1,\ q'(1)=\kappa,\ q''(1)=\kappa+f'''(1)\). The constant
+terms and the required linear term cancel, which also proves polynomial
+extension in \(x\). Polynomiality at \(\gamma=0\) follows from \(t\mid p\)
+and \(t^2\mid q\). Thus the whole boundary is attained. For the canonical
+seed \(n\ge5\), \(\kappa=-5+6/(n(n-1))\). The degrees \(3,4\) also have
+\(\kappa\ne-2\), by direct substitution. This finishes Theorem~\ref{th:canonical}.
+
+More precisely, when \(\lambda=f''(0)\ne0\), every boundary output has
+one preimage on \(x=0\) and either zero or two more. On \(x\ne0,\gamma=0\)
+the equations are \(xB=1+\lambda u,\ x^2A=u+\lambda u^2/2\).
+Writing \(T=u/x\) gives \(A=BT-\lambda T^2/2\) and \(1/x=B-\lambda T\).
+Exactly the simple roots lift. The boundary count is one when
+\(B^2-2\lambda A=0\) and three otherwise.
+
+\newpage
+\section{An exact spectrum in an infinite rational family}
+\begin{theorem}\label{th:binomial}
+For every \(n\ge3\), take \(f=(t^2-t^n)/(n-2)\) in Gallagher's
+construction. Over the chart \(c\ne0\) the possible counts are
+\[
+ \{n\}\ \cup\ \{j\in\mathbb Z:\max(0,n-4)\le j\le n-2\}.
+\]
+The whole-target spectrum is the union with \(\{1,3\}\).
+At \(c=1\) precisely \(n-2\) targets have a triple root. Precisely
+\(\binom{n-2}{2}\) targets have two double roots.
+\end{theorem}
+For this seed \(f(1)=f(0)=f'(0)=0,\ f'(1)=-1,\ f''(1)=-(n+1)\)
+and \(\lambda=2/(n-2)\). The monic inverse polynomials range over
+\(P=t^n-t^2+at+b\). The identity
+\[
+ tP'-nP=(n-2)t^2+(1-n)at-nb
+\]
+shows that each polynomial has at least \(n-2\) distinct roots.
+The following fixed-coefficient calculation proves attainment and the
+counts in Theorem~\ref{th:binomial}. It also applies to \(F_6\).
+
+\begin{lemma}\label{l:moments}
+Fix the leading \(k\) coefficients below the monic term of a degree-\(N\)
+polynomial over \(\C\), where \(1\le k\le N\). Suppose no polynomial in
+the slice has fewer than \(k\) distinct roots. Precisely the partitions
+of \(N\) of length \(s\ge k\) occur. Their strata have dimension \(s-k\);
+when \(s=k\) there are \(k!/\prod_j m_j!\) polynomials, with \(m_j\) the
+number of parts equal to \(j\). The possible simple-root counts are
+\(\{N\}\cup\{j:\max(0,2k-N)\le j\le N-2\}\).
+\end{lemma}
+\begin{proof}
+Newton's identities give fixed power sums \(p_1,\ldots,p_k\). For
+positive weights \(w_1,\ldots,w_s\) define \(P_j=\sum_i w_i z_i^j\).
+The first \(s\) homogeneous forms have only the origin as a common zero.
+Indeed, group any distinct nonzero values into \(v_1,\ldots,v_h\).
+The first \(h\) equations have coefficient matrix \((v_i^j)_{1\le j,i\le h}\)
+with nonzero Vandermonde determinant and nonzero grouped weights.
+Consequently the map of the first \(s\) sums is finite and onto. For
+example, the homogeneous ideal contains a power of the irrelevant ideal,
+so degree induction makes the polynomial ring finite over the subalgebra
+of the \(s\) sums. Equality of dimensions makes the latter a polynomial
+ring. The preimage of \(p_1,\ldots,p_k\) has dimension \(s-k\) by this
+finite map and is pure of that dimension by the height bound for \(k\)
+equations. For \(s>k\), each equality of two coordinates gives the same
+problem with one fewer weight and dimension \(s-k-1\). For \(s=k\)
+the stated hypothesis excludes collisions. Hence distinct tuples exist
+in each allowed stratum. For \(s=k\) projective B\'ezout gives \(k!\)
+solutions, with none at infinity. The weighted Vandermonde Jacobian
+is invertible there. Dividing by permutations of equal parts counts
+polynomials. Finally, if \(N-j\ge2\), the largest possible number of
+parts with exactly \(j\) ones is \(j+\lfloor(N-j)/2\rfloor\), attained
+using twos and at most one three.
+\end{proof}
+Take \(k=n-2\) for Theorem~\ref{th:binomial}. The zero-dimensional
+partitions are \(3,1^{n-3}\) and, for \(n\ge4\), \(2,2,1^{n-4}\).
+Classical multiple-root loci and power-sum maps supply the geometric
+context \cite{sturm,powers}. The lemma concerns a prescribed coefficient slice.
+
+An independent univariate check uses the ratio \(r\) of two distinct
+double roots, both nonzero. Set \(D=\sum_{i=0}^{n-2} r^i\). Equating
+the derivatives and intercepts at the two roots gives
+\[
+ 2(n-1)(D+r^{n-1})-n(1+r)D=0 .
+\]
+After division by \((r-1)^2\) the remaining polynomial has degree \(n-3\).
+The script checks it is squarefree, is coprime to \(D\), and has no roots
+at \(0,1\) in each of its 58 test degrees.
+
+\newpage
+\section{Two higher-dimensional cases of Gao}
+For \(F_4,F_6\), Gao's equations (7.2) and (9.2) identify each point
+of a fibre over \(c\ne0\) with a simple root of its respective inverse
+polynomial \cite{gao}. Gao also determines their omitted loci. We
+classify the remaining multiplicity patterns and the whole boundary.
+Earlier exact examples and real-root restrictions were published in
+\cite{exact}.
+
+\begin{theorem}\label{th:gao}
+The complex spectra of \(F_4\) and \(F_6\) are exactly
+\(\{0,1,2,3,5\}\) and \(\{0,1,2,3,4,6\}\). On \(c\ne0\) the partitions
+and numbers of surviving points are as follows.
+\end{theorem}
+\begin{center}
+\begin{tabular}{llr@{\qquad}llr}
+\toprule Map&Multiplicity partition&Count&Map&Multiplicity partition&Count\\
+\midrule
+\(F_4\)&\(1^5\)&5&\(F_6\)&\(1^6\)&6\\
+&\(2,1^3\)&3&&\(2,1^4\)&4\\
+&\(3,1^2\)&2&&\(3,1^3\)&3\\
+&\(2^2,1\)&1&&\(2^2,1^2\)&2\\
+&\(4,1\)&1&&\(4,1^2\)&2\\
+&\(3,2\)&0&&\(3,2,1\)&1\\
+&&&&\(2^3\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(F_4\) the monic quintic is
+\(t^5+t^4+A t^3+B t^2+D t+(B+6)\), with \((A,B,D)\) independent.
+For a partition with \(s\) distinct roots of weights \(w_i\), fix
+\(\sum w_i z_i=-1\). On this affine hyperplane impose
+\([t^0]P-[t^2]P-6=0\). For \(s\ge2\) this is a nonconstant polynomial
+of degree five: its top part is a nonzero product of powers of linear
+forms on the direction hyperplane. A direction with every coordinate
+nonzero exists since the hyperplane lies in no coordinate hyperplane.
+Its zero locus has pure dimension \(s-2\). For \(s\ge3\) the collision
+loci have dimension at most \(s-3\) by merging weights; the one-root
+case is excluded by the residual value \(-18999/3125\).
+Thus every partition in the table occurs. For the two-support strata the
+root \(r\) of larger multiplicity satisfies, respectively,
+\[
+ \begin{array}{ll}
+ (3,2)&3r^5+2r^4+2r^3-2r^2-r+8=0,\\
+ (4,1)&4r^5+r^4-20r^3-6r^2-6=0.
+ \end{array}
+\]
+Both polynomials are squarefree, have no root at \(-1/5\), and yield five
+coefficient points apiece. The first polynomial was already given by Gao.
+
+For \(F_6\) the monic sextic has fixed prefix
+\(t^6-t^5+0t^4-\tfrac12t^3\) and three free coefficients. Indeed, in
+Gao's coordinates choose \(Y_1\) for the quadratic term, \(Y_3-Y_2\)
+for the constant, and \(Y_4\) for the linear term, leaving \(Y_2\) free.
+The first three power sums are \(1,1,5/2\). The unnormalized centred
+second and third moments are \(M_2=5/6,\ M_3=37/18\). For a two-root
+distribution with weights \(a,6-a\), direct expansion about the mean gives
+\(6a(6-a)M_3^2=(6-2a)^2M_2^3\). For \(a=1,2,3\) the left side minus
+the right side is respectively \(235/2,401/2,1369/6\). One root would
+force \(M_2=0\). Lemma~\ref{l:moments} with \(k=3\) gives all rows.
+For the three-support partitions \((4,1,1),(3,2,1),(2,2,2)\) there
+are \(3,6,1\) coefficient points respectively, before the free \(Y_2\)
+and \(c\) are restored.
+
+\newpage
+\section{Boundary reconstruction and verification}
+Use target notation \((c,d,e,h,j)\), omitting the fifth coordinate for
+\(F_4\). Write \(x\) for the first source coordinate. On \(c=x\gamma=0\),
+the branch \(x=0\) contributes precisely one point in all three maps.
+Gao gives the inverse linear or triangular argument for \(F_4,F_6\).
+For \(F_7\) the residual outputs on \(x=0\) have weights \(1,2,3,4\).
+Each is its diagonal entry times the corresponding variable plus a
+polynomial in earlier variables. Differentiating the four normalized
+sweep coordinates at the base point and multiplying by the stage
+Jacobian gives the diagonal \(1,61,-103,-19\).
+
+On \(x\ne0,\gamma=0\) the source stages in Gao's formulas are polynomial
+automorphisms after the invertible scaling by \(x\). In stage coordinates
+\((u,v,w)\) the first three or four equations are
+\[
+\begin{array}{c|l}
+ F_4 & xd=1+u/3-v,\quad x^2 e=u+2u^2/3,\quad xh=2u+2v\\[2pt]
+ F_6 & D=1-2u,\quad xd=D,\quad x^2 e=u^2+uD,\\
+     & x^3h=2u^3+v+u^2D,\quad x^4j=w+u^4+vD\\[2pt]
+ F_7 & xd=1,\quad x^2e=u,\quad x^3h=v+u^3+u^2,\quad x^4j=w+u^4+u^3 .
+\end{array}
+\]
+These are the constant terms in \(\gamma\) of \(S_i/\gamma^{a_i}\)
+after the source substitution. For \(F_4\), \(T=u/x\) solves
+\(-4T^2/3+(2d+h)T-2e=0\) and \(1/x=d+h/2-4T/3\). For \(F_6\) it
+solves \(T^2+dT-e=0\) and \(1/x=d+2T\). In both cases the simple
+roots reconstruct exactly one point each by the remaining displayed
+equations. For \(F_7\) there is one additional point precisely when \(d\ne0\).
+\begin{center}
+\begin{tabular}{lll}
+\toprule Map&One point on the boundary when&Count otherwise\\
+\midrule
+\(F_4\)&\((2d+h)^2-32e/3=0\)&3\\
+\(F_6\)&\(d^2+4e=0\)&3\\
+\(F_7\)&\(d=0\)&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(c\ne0\) the univariate criterion of Gao also evaluates a specified
+\(F_7\) target. The full list of attainable \(F_7\) multiplicity partitions
+remains undetermined here. In characteristic zero the executable pointwise
+test for all three maps uses \(N-2\deg\gcd(P,P')+\deg\gcd(P,P',P'')\),
+which counts simple roots by their multiplicities.
+
+\small
+\textbf{Verification.} The companion Python script recomputes the
+weighted specializations, the two quintics, the sextic root calculations
+and the small-degree canonical ideals over \(\Q\). Exact checks of the
+two-tangency equation for the binomial seed run from degree 3 to 60;
+independent forward and inverse finite-field counts cover 66,197 targets
+for the canonical sequence and 67,528 for the binomial sequence.
+Lean checks the simple-root statements and surjectivity of both staged
+evaluators in every degree \(n\ge5\). Section 2 identifies the evaluators
+with the original polynomial extensions. The quantitative lower bound,
+stratum counts and Gao classifications are proved in the text.
+This draft has not undergone independent peer review.
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{gallagher} A. Gallagher, \emph{An infinite family of counterexamples to
+the Jacobian Conjecture in dimension three}, July 2026.
+\href{https://doi.org/10.5281/zenodo.21479195}{Zenodo record}.
+\bibitem{packet} \emph{Surjectivity of the Gallagher Keller-map family over
+\(\C\)}, public research packet, results and verification status.
+\href{https://github.com/dasjoms/jacobian-conjecture-counterexample-exploration/blob/main/corollary-s/docs/review_packet.md}{Repository}.
+\bibitem{other} trevor050, \emph{Exact images in the degree-\(d\) Keller
+family}, 20 July 2026. \href{https://gist.github.com/trevor050/d460aecef73931964802dd14e442c86d}{Public note and certificates}.
+\bibitem{gao} S. Gao, \emph{Counterexamples to the Jacobian conjecture in
+dimensions greater than two}, v2, §§4, 7, 9 and Appendix A.3.
+\href{https://arxiv.org/abs/2608.00222v2}{arXiv:2608.00222}.
+\bibitem{exact} Machina Mathematica, \emph{Exact fibers of the Keller
+counterexamples \(F_4,F_5,F_6\)}, 2026.
+\href{https://ideosphere.ai/papers/keller-fibers}{Manuscript and Lean dossier}.
+\bibitem{sturm} H. Lee and B. Sturmfels, \emph{Duality of multiple root loci}.
+\href{https://arxiv.org/abs/1508.00202}{arXiv:1508.00202}.
+\bibitem{powers} H. Mel\'anov\'a, B. Sturmfels and R. Winter,
+\emph{Recovery from power sums}. \href{https://doi.org/10.1080/10586458.2022.2061650}{Experimental Mathematics}.
+\end{thebibliography}
+\end{document}

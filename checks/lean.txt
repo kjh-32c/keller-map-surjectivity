@@ -1,0 +1,14 @@
+Lean 4.24.0
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+lake --no-ansi --wfail build
+
+ℹ [2647/2651] Built SimpleFibres (19s)
+info: SimpleFibres.lean:146:0: 'SimpleFibres.simple_root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SimpleFibres.lean:147:0: 'SimpleFibres.seed_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2648/2651] Built CanonicalCore (16s)
+ℹ [2649/2651] Built SmallDegrees (19s)
+info: SmallDegrees.lean:219:0: 'CanonicalFibres.canonical_simple_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2650/2651] Built FibreResults (17s)
+info: FibreResults.lean:95:0: 'CanonicalFibres.canonical_simple_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibreResults.lean:96:0: 'CanonicalFibres.canonical_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2651 jobs).
