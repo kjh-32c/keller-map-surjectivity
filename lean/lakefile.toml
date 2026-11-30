@@ -1,6 +1,6 @@
 name = "sparse_keller_fibres"
 version = "1.0.0"
-defaultTargets = ["FibreResults"]
+defaultTargets = ["FibreResults", "Rigidity"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,6 @@ rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 [[lean_lib]]
 name = "FibreResults"
 roots = ["SimpleFibres", "CanonicalCore", "SmallDegrees", "FibreResults"]
+
+[[lean_lib]]
+name = "Rigidity"

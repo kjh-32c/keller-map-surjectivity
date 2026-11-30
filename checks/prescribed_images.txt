@@ -1,0 +1,13 @@
+SymPy 1.14.0; exact rational algebra and prime-field arithmetic.
+cubic: exact determinant -1, full boundary, coordinate degrees [4, 6, 7]
+symmetric quintic: exact determinant -1, full boundary, coordinate degrees [4, 16, 17]
+real selector: exact determinant -1, full boundary, coordinate degrees [4, 16, 17]
+Both pencil remainders, quartic factorizations, selector gcds and the real sign identity passed.
+F_7: 1,372 target fibres, full source sets agreed, including c=0.
+F_11: 5,324 target fibres, full source sets agreed, including c=0.
+F_13: 8,788 target fibres, full source sets agreed, including c=0.
+F_17: 19,652 target fibres, full source sets agreed, including c=0.
+F_19: 27,436 target fibres, full source sets agreed, including c=0.
+62,572 full target fibres checked across 20 composite maps.
+Rational map builder evaluated on three inputs for three noncanonical holes.
+C^3 degree 15: exact rational orbit of two singleton successors and a terminal with three explicit preimages; gap profile 0,1,2,3,3,...

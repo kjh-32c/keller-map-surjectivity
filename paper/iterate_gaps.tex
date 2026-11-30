@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=21mm,bottom=22mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathbb A}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\im}{\operatorname{im}}
+\hypersetup{pdftitle={Complements of iterated images of polynomial maps},pdfauthor={kjh-32c}}
+\title{\bfseries Complements of iterated images\\
+of polynomial maps}
+\author{\texttt{kjh-32c}}\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Borisov, Gabber and Vasiu asked which eventually constant concave integer
+sequences occur as the numbers of points missed by successive iterates
+of an \'etale endomorphism of the affine plane in characteristic \(p>0\).
+We obtain every sequence in their question, for every prime \(p\),
+even at each fixed geometric degree divisible by \(p\). Their single-step
+examples already supply the required empty and singleton fibres. The
+additional step is to interpolate a source automorphism which puts
+these fibres into chains of prescribed lengths. For quasi-finite
+plane maps the same classification holds in every characteristic at
+function field degree two, answering Problem P5 of the same paper.
+Over \(\C\) we also realize every profile by determinant-one maps in
+dimension three at geometric degree fifteen.
+\end{abstract}
+
+\section{The classification}
+For a map \(e:X\to X\) write \(D_n(e)=X\setminus e^n(X)\), with
+\(D_0(e)=\varnothing\). All images in this paper are on points over
+the designated algebraically closed field. The geometric degree counts
+the points in a general fibre.
+
+\begin{theorem}\label{th:main}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\).
+Fix any positive multiple \(d\) of \(p\). For a sequence \((a_n)_{n\ge0}\)
+of finite nonnegative integers, the following are equivalent.
+\begin{enumerate}
+\item \(a_n=|D_n(e)|\) for a determinant-one polynomial endomorphism
+\(e\) of \(\A^2_k\) of geometric degree \(d\).
+\item \(a_0=0\), the increments \(a_n-a_{n-1}\) for \(n\ge1\) are
+nonnegative and nonincreasing, and \(a_n\) is eventually constant.
+\end{enumerate}
+The coefficients of a realizing map may be taken in a finite
+extension of \(\mathbb F_p\).
+\end{theorem}
+
+This answers the fourth question in the introduction of Borisov,
+Gabber and Vasiu \cite{bgv}, for their v1 formulation of 4 September
+2026. They prove the restrictions in item 2 and construct the seeds
+used below. Already \(d=p\) suffices for all profiles. For instance the
+successive numbers of missing points can be \(0,3,5,7,8,9,9,\ldots\),
+in each characteristic and at the same geometric degree as a map
+missing arbitrarily many points on its first iteration. The chains
+in this example have lengths \(5,3,1\).
+
+\begin{theorem}\label{th:complex}
+Over \(\C\), the same equivalence holds for determinant-one polynomial
+endomorphisms of \(\A^3\) of geometric degree \(15\). Each profile has
+a realization defined over \(\Q\).
+\end{theorem}
+\begin{theorem}\label{th:qf}
+Over any algebraically closed field the sequences of finite-complement
+cardinalities for quasi-finite endomorphisms of the affine plane
+are exactly those in item 2 of Theorem~\ref{th:main}. Every
+quasi-finite plane endomorphism has finite complement. Every profile
+is realized at separable function field degree two, and a nonzero
+profile cannot occur at function field degree one.
+\end{theorem}
+Theorem~\ref{th:qf} answers \cite[\S34, P5]{bgv}. Its characteristic-zero
+plane maps are allowed to ramify. Theorem~\ref{th:complex} imposes
+constant Jacobian and uses a third coordinate.
+
+\section{Placing fibres into chains}
+Over an infinite field \(k\), determinant-one polynomial automorphisms
+of \(\A^N_k\), \(N\ge2\), carry any ordered list of distinct rational
+points to any other such list of the same length. This finite
+transitivity is classical. The proof of \cite[Theorem 17.4, Case 4]{bgv}
+already uses interpolation shears to position a finite set. Here is an elementary
+proof. Choose a determinant-one linear coordinate system in which the
+first coordinates separate the points in each list. The forbidden
+linear forms lie in a finite union of proper hyperplanes. A shear in
+the second coordinate, polynomial in the first, gives the source list
+distinct temporary second coordinates by interpolation. Shears in all
+coordinates except the second, polynomial in the temporary second
+coordinate, install the corresponding target coordinates. A final
+shear in the second coordinate uses the distinct target first
+coordinates to install the target second coordinates. Undo the linear
+change.
+
+\begin{lemma}\label{lem:chains}
+Suppose a polynomial self-map \(h\) of \(\A^N_k\), \(N\ge2\), with
+\(k\) algebraically closed, misses exactly \(s\) points. Choose
+positive chain lengths \(L_1,\ldots,L_s\). Suppose \(h\) has at least
+\(\sum_i(L_i-1)\) distinct singleton target fibres and at least \(s\)
+distinct target fibres with two or more points. Some determinant-one
+source automorphism \(A\) makes \(e=h\circ A\) satisfy
+\[
+                  |D_n(e)|=\sum_{i=1}^s \min(n,L_i)
+                  \qquad(n\ge0).
+\]
+\end{lemma}
+\begin{proof}
+Let \(v_{i1}\) be the missing points, one per chain. Fill its remaining
+positions \(v_{ij}\), \(2\le j\le L_i\), with distinct singleton
+targets. For each terminal vertex select a distinct target \(b_i\)
+with at least two preimages. All vertices and \(b_i\)'s are distinct.
+Prescribe \(A(v_{ij})\) to be the unique \(h\)-preimage of
+\(v_{i,j+1}\) when \(j<L_i\), and prescribe \(A(v_{i,L_i})\) to be
+one \(h\)-preimage of \(b_i\). The assigned images are distinct,
+so the interpolation above applies. Each interior arrow now maps to a
+target with exactly one \(e\)-preimage, its predecessor. Each \(b_i\)
+has another \(e\)-preimage outside all the vertices: among the
+vertices, only the \(i\)-th terminal maps to \(b_i\).
+
+For every subset \(D\subset X\),
+\begin{equation}\label{eq:lost}
+ X\setminus e(X\setminus D)=\{y:e^{-1}(y)\subseteq D\}.
+\end{equation}
+If \(D\) is a subset of the vertices, the right side consists of
+all initial holes together with the immediate successors of the
+nonterminal vertices in \(D\). Indeed an attained point in the right
+side has a preimage in \(D\); its forward image is either a successor
+or a \(b_i\), and the latter has a surviving preimage. Starting with
+\(D=\varnothing\) yields the first \(\min(n,L_i)\) vertices on each
+chain at time \(n\).
+\end{proof}
+
+Write \(b_n=a_n-a_{n-1}\) for \(n\ge1\). Given item 2 in
+Theorem~\ref{th:main}, start \(s=b_1\) chains, taking precisely
+\(b_j-b_{j+1}\) of length \(j\) for every \(j\ge1\). This inverts
+the formula in Lemma~\ref{lem:chains}. If all \(a_n=0\), a surjective
+seed realizes the sequence. Conversely the sets \(D_n\) increase.
+Every new point of \(D_{n+1}\setminus D_n\), for \(n\ge1\), has a
+preimage in \(D_n\setminus D_{n-1}\): it was attained from
+\(X\setminus D_{n-1}\) and is now absent from \(e(X\setminus D_n)\).
+This proves the increment bound and finiteness from \(|D_1|<\infty\).
+Eventual stabilization for quasi-finite endomorphisms of an algebraic
+variety is \cite[Theorem 16.8]{bgv}. An \'etale endomorphism here is
+quasi-finite. Peretz, Nguyen, Gutierrez and Campbell had proved
+stabilization for open complex affine maps of finite coimage
+\cite{pngc}. The question here is which stabilizing profiles occur.
+
+\section{A plane seed in each positive characteristic}
+We record a special case of \cite[Example 13.2]{bgv}, including its
+fibre calculation. Let \(s\ge0\), choose distinct nonzero
+\(\alpha_1,\ldots,\alpha_s\), set \(g(t)=\prod_i(t-\alpha_i)\) and
+\(\delta=g(0)^{-1}\). Put \(h=\delta+xy,\ \beta=yh\) and define
+\begin{equation}\label{eq:seed}
+ E(x,y)=(\beta,\gamma),\qquad
+ \gamma=\frac{(h g(\beta))^{d-1}-1}{y}.
+\end{equation}
+Reflection of the second coordinate accounts for the sign convention
+relative to \cite{bgv}. Since \(\delta g(0)=1\), the numerator is
+divisible by \(y\). On \(y\ne0\), writing \(C=\beta g(\beta)\) gives
+\(\gamma=C^{d-1}y^{-d}-y^{-1}\). The change from \((x,y)\) to
+\((\beta,y)\) has determinant \(y^2\); the derivative of \(\gamma\)
+in \(y\) at fixed \(\beta\) is \(y^{-2}\), as \(d=0\) in \(k\).
+The global determinant is therefore one.
+
+The boundary \(y=0\) maps onto the line \(\beta=0\), since there
+\(\gamma=-(xg(0)+\delta^2g'(0))\). For \(\beta\ne0\), each fibre is
+in bijection with the nonzero solutions of
+\begin{equation}\label{eq:univ}
+                \gamma y^d+y^{d-1}-\bigl(\beta g(\beta)\bigr)^{d-1}=0
+\end{equation}
+by \(x=(\beta/y-\delta)/y\). If \(C\gamma\ne0\) the polynomial has
+\(d\) distinct roots, since its derivative is \(-y^{d-2}\). If
+\(C\ne0,\ \gamma=0\), it has \(d-1\) distinct nonzero roots. If
+\(\beta=\alpha_i\), the fibre is empty for \(\gamma=0\) and is a
+singleton for every \(\gamma\ne0\), with \(y=-1/\gamma\).
+Consequently the holes are exactly \((\alpha_i,0)\); whenever \(s>0\)
+there are infinitely many singleton fibres and infinitely many targets
+with at least two preimages. For \(s=0\), (2) is surjective.
+Lemma~\ref{lem:chains} finishes the sufficiency assertion. All choices
+may first be made in \(\overline{\mathbb F}_p\). Finitely many
+coefficients then lie in one finite extension, and the same fibre
+proof holds after extension to \(k\). This proves Theorem~\ref{th:main}.
+
+\paragraph{A degree-two example with three successive losses.}
+Over \(\overline{\mathbb F}_2\) put \(u=x+y\). The polynomial map
+\[
+             e(x,y)=(u+yu^2,\;1+y+y^2u^2)
+\]
+has determinant one and geometric degree two. It is (2) for \(d=2\),
+\(g(t)=t+1\), precomposed with \((x,y)\mapsto(y,x+y)\). Its only hole
+is \((1,0)\). The images of marked points in order are
+\[
+ (1,0)\longmapsto(1,1)\longmapsto(0,0)\longmapsto(0,1)
+ \longmapsto(0,1).
+\]
+The two intermediate targets have unique preimages. For \((1,1)\)
+this follows from \eqref{eq:univ}; the target \((0,0)\) has its sole
+seed preimage at \(y=0\), since \(\gamma=-1/y\ne0\) on the remaining
+part of \(\beta=0\). The fixed point \((0,1)\) survives every iterate.
+Equation (1) gives the exact counts \(0,1,2,3,3,\ldots\).
+
+\section{Quasi-finite plane maps in arbitrary characteristic}
+\begin{proof}[Proof of Theorem~\ref{th:qf}]
+Any quasi-finite endomorphism \(e:\A^2\to\A^2\) is dominant by the
+fibre dimension theorem. Its complement is constructible. If it were
+infinite, it would contain a dense open subset of an irreducible
+curve \(C=V(P)\). Indeed the image contains a dense open set, so the
+closure of its complement has dimension at most one. But \(P\circ e\)
+is nonconstant by dominance. Its zero set is a curve, all of which
+would map to the finite set \(C\cap\im e\), contradicting
+quasi-finiteness. Necessity now follows as before.
+
+In (2) take \(d=2\) over an arbitrary algebraically closed field.
+The restriction on \(y=0\) is now
+\(\gamma=xg(0)+\delta^2g'(0)\), so it covers \(\beta=0\).
+Everywhere else above \(y\ne0\) the only possible inputs are recovered
+from the nonzero solutions of
+\[
+          \gamma y^2+y-\beta g(\beta)=0,\qquad x=(\beta/y-\delta)/y .
+\]
+This polynomial is always nonzero, including when \(\beta=0\).
+Hence all fibres are finite. For general \((\beta,\gamma)\) the two
+roots are distinct and nonzero. In characteristic two the derivative
+is one, and in other characteristics the discriminant
+\(1+4\gamma\beta g(\beta)\) is generically nonzero. The only missing
+points and the singleton vertical targets are as before. Applying
+Lemma~\ref{lem:chains} proves sufficiency at degree two.
+
+A quasi-finite birational map to the normal affine plane is an open
+immersion by Zariski's main theorem. Removing finitely many points
+from the plane preserves all global regular functions by normality.
+An affine open subvariety with the same ring of global functions is
+therefore the whole plane. This proves the stated lower bound.
+\end{proof}
+
+\section{Complex three-space}
+We give the extra argument needed to apply the chain construction in
+characteristic zero. In the notation of the companion manuscript
+\cite{comp}, start with \(H=G\circ T\circ F\), where \(F\) is the
+cubic lift, \(G\) is the lift of \((t^3-t^5)/2\), and \(g=1/8\).
+In coordinates \((x,y,z)\), \(F\) misses just
+\[
+ E_0=\{(x,1/(3x),1/(27x^2)):x\ne0\}.
+\]
+The map \(G\) has a singleton fibre above every target
+\(v(c)=(c,1/(8c),0)\), \(c\ne0\). Its unique source has first
+coordinate \(x=8c\), second coordinate \(-1/x\) and
+\(\gamma=g\). The triangular \(T\) has second coordinate
+\(\lambda y+Q(x)\), where \(\lambda=3(U/g-1)\),
+\(Q=(W-U)/(gx)\). Choose \(W\) with roots at precisely \(8c_1,\ldots,8c_s\)
+as in the companion finite-set theorem. Thus \(H\) misses exactly the
+\(v(c_i)\).
+
+Select distinct nonzero \(c'_j\) outside this list for all the
+required singleton targets. Put \(x_j=8c'_j\). Write
+\((x_j,y_j,z_j)\) for the inverse under \(T\) of the unique \(G\)-source
+over \(v(c'_j)\). Then \(3x_j y_j\ne1\). In fact equality would give
+\(-1=\lambda/3+x_jQ(x_j)=W(x_j)/g-1\). Insert, between \(F\) and
+\(T\), the determinant-one automorphism \(U_0\) defined by
+\[
+ y_1=y+(27x^2z-1)h_1(x),\qquad
+ z_1=z+(3xy_1-1)h_2(x),\qquad (x,y,z)\mapsto(x,y_1,z_1).
+\]
+It fixes \(E_0\) pointwise. Choose
+\(h_1(x_j)=-y_j,\ h_2(x_j)=z_j/(3x_jy_j-1)\) by interpolation.
+It maps \((x_j,0,0)\) to \((x_j,y_j,z_j)\). The unique preimage
+of \((x_j,0,0)\) under \(F\) corresponds to the unique simple
+root \(1\) of \(t^2-t^3\). Hence \(G\circ T\circ U_0\circ F\) has
+all the selected singleton fibres and the original holes. A general
+target has fifteen preimages. Lemma~\ref{lem:chains} now proves
+Theorem~\ref{th:complex}. To work over \(\Q\), take rational
+\(c_i,c'_j\). The singleton preimages are rational by the explicit
+inverses. For terminal assignments choose rational source points whose
+images are distinct and lie in the open set of fifteen-point fibres.
+This is possible by dominance and the Zariski density of \(\Q^3\).
+The other preimages of these targets are only required over \(\C\).
+
+\paragraph{Verification and priority.}
+The plane argument uses the preprint's seed and stabilization theorem
+and classical interpolation. The proposed new step is to assign all
+singleton successors and surviving terminal fibres at once. It gives
+exactly the prescribed losses for every iterate.
+The companion program checks the displayed degree-two example, six
+further positive-characteristic examples, and a rational degree-two
+plane map with gap counts \(0,2,4,5,6,6,\ldots\) over \(\C\).
+It computes the entire missing sets by geometric fibre counts and
+checks the conversion between chains and increments for 3,003 profiles.
+Lean verifies the assigned day of disappearance under the chain
+hypotheses, the vertical fibre identity in (2), and the complete
+omitted set of every iterate of the displayed characteristic-two map,
+over every algebraically closed field of that characteristic. Polynomial
+interpolation and the general classification are proved in the text.
+This AI-assisted manuscript has not received independent
+mathematical review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{bgv} A. Borisov, O. Gabber and A. Vasiu,
+\emph{On endomorphisms of affine spaces and the Jacobian problem},
+introduction, fourth question; Example 13.2, Theorem 16.8 and \S34, P5.
+\href{https://arxiv.org/html/2609.05746v1}{Full text, version 1}.
+\bibitem{comp} \texttt{kjh-32c}, \emph{Prescribed images of polynomial Keller maps},
+30 November 2026, Sections 2--4.
+\href{https://github.com/kjh-32c/keller-map-surjectivity/blob/main/paper/prescribed_images.pdf}{Companion manuscript}.
+\bibitem{pngc} R. Peretz, Nguyen Van Chau, C. Gutierrez and L. A. Campbell,
+\emph{Iterated images and the plane Jacobian conjecture},
+Discrete Contin. Dyn. Syst. 16 (2006).
+\href{https://doi.org/10.3934/dcds.2006.16.455}{doi:10.3934/dcds.2006.16.455}.
+\end{thebibliography}
+\end{document}

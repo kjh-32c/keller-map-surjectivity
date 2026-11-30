@@ -1,0 +1,9 @@
+Explicit quartic-coordinate example over F_2, geometric degree 2: [0, 1, 2, 3, 3, 3]
+char 2, geometric degree 2, chain lengths []: [0, 0, 0, 0]
+char 3, geometric degree 6, chain lengths [1]: [0, 1, 1, 1, 1]
+char 11, geometric degree 11, chain lengths [2, 1]: [0, 2, 3, 3, 3, 3]
+char 17, geometric degree 34, chain lengths [3, 1]: [0, 2, 3, 4, 4, 4, 4]
+char 101, geometric degree 101, chain lengths [5, 3, 1]: [0, 3, 5, 7, 8, 9, 9, 9, 9]
+char 103, geometric degree 206, chain lengths [7, 4, 2, 1]: [0, 4, 7, 9, 11, 12, 13, 14, 14, 14, 14]
+Characteristic zero plane, separable degree 2, rational coefficients: [0, 2, 4, 5, 6, 6, 6]
+3003 increment profiles passed exact encoding and decoding.

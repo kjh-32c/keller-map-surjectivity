@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=23mm,bottom=24mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathbb A}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\parindent}{1em}\setlength{\parskip}{2pt}
+\hypersetup{pdftitle={Prescribed images of polynomial Keller maps},pdfauthor={kjh-32c}}
+\title{\bfseries Prescribed images of polynomial Keller maps\\[-1pt]
+{\large Finite punctures in complex three-space and real algebraic omitted sets}}
+\author{\texttt{kjh-32c}}\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each finite \(S\subset\C^3\) we construct a polynomial endomorphism of
+\(\C^3\) with Jacobian determinant one, geometric degree fifteen and image
+exactly \(\C^3\setminus S\). In higher dimension we obtain the complement
+of any algebraic subset of a coordinate subspace of codimension three.
+A second construction, still of geometric degree fifteen, is surjective
+after complexification and realizes any prescribed real algebraic set as
+a relatively open and closed part of its real omitted locus. Even in
+dimension three the number of real omitted components is unbounded.
+The construction composes a cubic tangent map with a quintic tangent map.
+A triangular automorphism places the first map's omitted curve in a
+section on which the second map's entire fibre can be computed.
+\end{abstract}
+
+\section{The image problem}
+A polynomial endomorphism is a \emph{Keller map} if its Jacobian
+determinant is a nonzero constant. Its \emph{geometric degree} is the
+number of preimages of a general complex point, equivalently the degree
+of the induced function field extension. Write \(V_K(P)\) for the common
+zero set of a list of polynomials over \(K\).
+
+\begin{theorem}\label{th:finite}
+Let \(S\subset\C^3\) be any finite set, including the empty set. There is
+a Keller map \(H:\C^3\to\C^3\) with determinant one, geometric degree
+fifteen and \(\im H=\C^3\setminus S\). If \(S\subset\Q^3\), one can
+take \(H\) over \(\Q\).
+\end{theorem}
+
+\begin{theorem}\label{th:relative}
+For \(P_1,\ldots,P_r\in\C[v_1,\ldots,v_m]\) there is a
+determinant-one endomorphism of \(\C^{3+m}\), preserving \(v\), whose
+omitted set is \(\{0\}^3\times V_\C(P_1,\ldots,P_r)\) and whose
+geometric degree is \(15\cdot 5^r\). Rational inputs give rational maps.
+\end{theorem}
+
+\begin{theorem}\label{th:real}
+There is a fixed real algebraic curve \(\Om\subset\R^3\) with two
+connected components. Given any real \(P_1,\ldots,P_r\) in \(m\)
+variables, a determinant-one real polynomial endomorphism of
+\(\R^{3+m}\) of geometric degree fifteen is surjective over \(\C\) and
+omits exactly
+\[
+(\Om\times\R^m)\ \sqcup\ \bigl(\{(1,0,0)\}\times V_\R(P_1,\ldots,P_r)\bigr)
+\quad\text{over }\R .
+\]
+The two sets are closed, and rational inputs give rational maps. In
+dimension three one can instead prescribe any finite list of distinct
+nonzero \(a_i\in\R\) and obtain exactly \(\Om\sqcup\{(a_i,0,0)\}_i\).
+\end{theorem}
+
+\section{Two coordinate charts for a tangent map}
+We use the three-dimensional tangent construction of Gallagher and its
+geometric description by Gao \cite{gallagher,gao}. We give the formulas
+because exceptional fibres of compositions require the precise location
+of a source point. Work over \(K=\R\) or \(\C\). Suppose
+\[
+ f(0)=f'(0)=f(1)=0,\qquad f'(1)=-1,\qquad
+ \kappa=f''(1)\ne-2,\qquad \sigma=-(1+\kappa)/(2+\kappa).
+\]
+Set \(u=1+xy,\ \gamma=1+\sigma xy+x^2z,\ w=\gamma u,\ p=f',\
+q(t)=tp(t)-f(t)\), and define
+\begin{equation}\label{eq:lift}
+G_f(x,y,z)=(c,B,A)=\left(x\gamma,\
+\frac{1+p(w)/\gamma}{x},\ \frac{u+q(w)/\gamma^2}{x^2}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:lift}
+The map \(G_f\) is polynomial, has determinant \(-1\) and geometric
+degree \(\deg f\). It covers \(c=0\). For \(c\ne0\) its \(K\)-points
+over \((c,B,A)\) correspond bijectively to the simple \(K\)-roots of
+\(f(t)-st-b\), where \(s=cB,\ b=-c^2A\).
+\end{lemma}
+\begin{proof}
+The factors \(t\mid p(t)\), \(t^2\mid q(t)\) cancel the powers of
+\(\gamma\) in \eqref{eq:lift}. At \(x=0\), \(u=\gamma=w=1\), so the
+two remaining numerators vanish. In the third numerator the coefficient
+of \(x\) is \([1+\kappa(1+\sigma)+2\sigma]y=0\). Expanding one order
+further gives
+\[
+ (B,A)|_{x=0}=\left(-y/(\kappa+2),\;(\kappa+2)z+\eta y^2\right),
+\quad
+ \eta=\kappa\sigma+\tfrac{\kappa+f'''(1)}2(1+\sigma)^2
+       -2\sigma\kappa(1+\sigma)-3\sigma^2 .
+\]
+This triangular restriction covers \(c=0\). The dense-chart changes
+\((x,y,z)\to(x,u,\gamma)\to(c,w,\gamma)\to(c,s,-b)\to(c,B,A)\)
+have determinants \(x^3,\gamma^2,-\gamma,c^{-3}\), respectively, using
+\(s=\gamma+p(w)\) and \(-b=w\gamma+q(w)\). Polynomial identity gives
+the global determinant. When \(c\ne0\), each simple root \(w\) gives
+\[
+ \gamma=s-p(w),\quad x=c/\gamma,\quad u=w/\gamma,\quad
+ y=(u-1)/x,\quad z=(\gamma-1-\sigma xy)/x^2.
+\]
+Conversely these identities hold for each preimage. General \(s,b\)
+give \(\deg f\) distinct complex roots.
+\end{proof}
+
+Take \(F=G_{t^2-t^3}\). A real cubic has a simple real root except
+possibly when it has a triple root, and the same statement holds over
+\(\C\). Coefficient comparison gives the only triple at \(t=1/3\),
+\(s=1/3,\ b=-1/27\). Hence the entire omitted set of \(F\) over either
+field is
+\begin{equation}\label{eq:E}
+ E=\{(x,1/(3x),1/(27x^2)):x\ne0\}.
+\end{equation}
+This cubic image is already known in the study of the three-dimensional
+counterexample \cite{cubic}. Our question concerns its image under
+composition with a surjective outer map.
+
+\section{A triangular change of coordinates}
+Fix an outer seed \(f\), a nonzero scalar \(g\), and a polynomial \(W(x,v)\)
+with \(W(0,v)=U\) constant and \(U\ne g\). Define
+\begin{align*}
+ \lambda &=3(U/g-1), & Q(x,v)&=(W(x,v)-U)/(gx),\\
+ D&=9(g-1)-3\sigma\lambda-1/(3\lambda),&
+ T(x,y,z,v)&=(x,\lambda y+Q,\ z/\lambda+Dy^2-3\sigma yQ,\ v).
+\end{align*}
+Here \(Q\) is polynomial and \(T\) is a triangular polynomial
+automorphism of determinant one. On \(E\times K^m\), direct substitution
+gives \(u=1+\lambda/3+xQ=W/g\) and
+\[
+ \gamma=1+\sigma\lambda/3+1/(27\lambda)+D/9=g.
+\]
+Thus \(w=W(x,v)\) and \(c=gx\) there. Form
+\begin{equation}\label{eq:H}
+ H=(G_f\times{\rm id})\circ T\circ(F\times{\rm id}).
+\end{equation}
+Its determinant is one and its geometric degree is \(3\deg f\) by the
+tower law. Adjoining the independent parameters \(v\) preserves the
+degrees of the two extensions. For each \(c\ne0,v\) the deleted input
+to \(G_f\) is a single marked point, indexed by \(x=c/g\). For \(c=0\)
+there is no deleted input. An outer image point is lost exactly when
+its whole fibre consists of that marked point. Equivalently, on the
+pencil through the marked simple root \(w\), the quotient by \(t-w\)
+has no simple \(K\)-root. This last equivalence uses
+\(s-f'(w)=g\ne0\).
+
+\section{A quintic with a single detectable value}
+Take \(f=(t^3-t^5)/2\), so \(\kappa=-7,\ \sigma=-6/5\).
+Every complex member of its pencil has a simple root. Indeed, in monic
+form it is \(p=t^5-t^3+at+b\). If all roots are multiple, each
+multiplicity \(e\ge2\) satisfies \(2(e-1)\ge e\), so \(p\mid(p')^2\).
+The remainder on division is
+\[
+ (4-15a)t^4-25bt^3-at^2+5bt+a^2.
+\]
+The quartic and quadratic coefficients cannot both vanish. By
+Lemma~\ref{lem:lift}, \(G_f\) is surjective over \(\C\).
+
+At a marked point, set \(s=g+f'(w),\ b=f(w)-sw\). The monic
+residual polynomial \(-2(f(t)-st-b)/(t-w)\) is
+\[
+ Q_{w,g}(t)=t^4+wt^3+(w^2-1)t^2+(w^3-w)t+2g+2w^2-4w^4,\qquad
+ Q_{w,g}(w)=2g .
+\]
+A monic complex quartic has no simple root precisely when it is a
+square: the only such multiplicity partitions are \(4\) and \(2+2\).
+Matching the top coefficients forces the square root to be
+\(t^2+(w/2)t+3w^2/8-1/2\). At \(g=1/8\) the remaining two
+coefficient equations reduce to
+\[
+ w(5w^2-4)=0,\qquad w^2(265w^2-152)=0.
+\]
+Their only common root is zero. At \(w=0\) the quotient is
+\((t^2-1/2)^2\); the only simple root of the quintic is the marked one.
+Its target has \(s=1/8,\ b=0\).
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+First prescribe distinct nonzero first coordinates \(c_i\) and set
+\[
+ W(x)=d\prod_i (x-8c_i),\qquad g=1/8,
+\]
+with \(d\ne0\) chosen so that \(W(0)\ne g\). For the empty list take
+a nonzero constant different from \(g\). Formula \eqref{eq:H} now omits
+precisely the points \((c_i,1/(8c_i),0)\).
+For arbitrary distinct target points choose a linear coordinate of
+their differences separating them all. Complete it to a determinant-one
+linear transformation and translate the first coordinate so that all
+its values are nonzero. In these coordinates take \(c_i\) equal to
+those values. Interpolate the remaining two coordinates with the
+determinant-one shear
+\((c,B,A)\mapsto(c,B+h(c),A+j(c))\), and undo the chosen target
+coordinates. All choices and interpolations can be made over \(\Q\)
+for a rational list. The construction does not bound the ordinary
+polynomial degree independently of the size of the list.
+\end{proof}
+
+For a concrete punctured three-space take \(W(x)=(x-8)/64\). The
+constants are \(g=1/8,\ U=-1/8,\ \lambda=-6,\ Q=1/8\).
+The single missing point is \(q_0=(1,1/8,0)\). Translating \(q_0\)
+to the origin gives a rational map \(J:\C^3\to\C^3\setminus\{0\}\)
+onto that open variety.
+
+\section{Several complex equations}
+\begin{proof}[Proof of Theorem~\ref{th:relative}]
+Start with \(J\times{\rm id}\). Inductively the entire missing set in
+each parameter fibre is either \(\{0\}\) or empty. Keep the same outer
+quintic as in the preceding section and put \(g=1/8,\ x=8\). The
+polynomial arc
+\[
+ y(t)=(8t-1)/8,\qquad
+ L(t)=(8,y(t),(g-1-8\sigma y(t))/64)
+\]
+has \(\gamma=g,\ w=t,\ c=1\). Its image point has a singleton fibre
+exactly for \(t=0\), and then equals \(q_0\).
+At stage \(i\) first translate the current fibre by \(L(P_i(v))\),
+and then apply \(G_f\). The outer map covers every complex point. If
+the previous hole was present it can now survive only at \(q_0\), and
+does so precisely when \(P_i(v)=0\). Translate by \(-q_0\) and reflect
+one fibre coordinate to reset the hole to the origin and the determinant
+of this stage to one. Each stage multiplies geometric degree by five.
+Induction gives the assertion, including redundant or identically zero
+equations.
+\end{proof}
+
+\section{Real algebraic sets inside a complex-surjective map}
+Change the outer seed to \(f=t^2(1-t)(t^2+1)/2\), with
+\(\kappa=-6,\ \sigma=-5/4\), and take \(g=1\).
+For the monic complex pencil \(p=-2f+at+b\), the first three
+coefficients of the remainder of \((p')^2\) on division by \(p\),
+in descending order, are
+\[
+ 6-15a,\qquad 7a-25b-8,\qquad 15b+6 .
+\]
+Their linear combination with weights \(7/72,5/24,25/72\) equals one.
+Thus every complex line in the pencil has a simple root.
+
+Over \(\R\), the cubic \(f''=-10t^3+6t^2-3t+1\) has derivative
+\(-30t^2+12t-3<0\). Accordingly \(f'\) has a unique strict maximum
+\(\beta=f'(r)\) at the unique root \(r\) of \(f''\).
+This maximum is positive since \(f'(0)=0,\ f''(0)>0\).
+For \(s\ne\beta\) a real odd-degree polynomial \(f-st-b\) must have
+a crossing and none of its multiple roots can have odd multiplicity:
+a triple root would require \(s=\beta\). At \(s=\beta\) the function
+\(f(t)-\beta t\) is strictly decreasing, with a triple contact at \(r\).
+Writing \(\delta=f(r)-\beta r\), the sole missing outer curve is
+\[
+ \Om=\{(c,\beta/c,-\delta/c^2):c\in\R^\times\}.
+\]
+The equations \(cB=\beta,\ c^2 A=-\delta\) make \(\Om\) closed.
+
+At a marked point the residual monic quartic is
+\begin{align*}
+ R_w(t)={}&t^4+(w-1)t^3+(w^2-w+1)t^2+(w^3-w^2+w-1)t\\
+          &{}-4w^4+3w^3-2w^2+w+2,\qquad R_w(w)=2.
+\end{align*}
+It is never a square over \(\C\). Indeed comparison with
+\((t^2+h t+k)^2\) gives \(h=(w-1)/2,\ k=(3w^2-2w+3)/8\);
+matching the two remaining coefficients requires
+\[
+ (w-1)(5w^2+2w+5)=0,\qquad
+ B(w)=265w^4-204w^3+150w^2-76w-119=0 .
+\]
+Here \(B(1)=16\) and the remainder of \(B\) modulo
+\(5w^2+2w+5\) is \(1152w/5-128\), whose root \(5/9\) fails the
+quadratic. Thus every marked fibre has another complex simple root.
+
+The behaviour over \(\R\) changes at \(w=1\). Here
+\(R_1=t^2(t^2+1)\), which has no simple real root. For \(w>1\),
+\(R_w(0)=-(w-1)(4w^3+w^2+3w+2)<0\). The quartic must cross the
+axis on both sides of zero; two nonsimple crossings would have total
+multiplicity at least six. At least one simple real root therefore
+survives. The marked target at \(w=1\) has \(s=b=0\).
+
+\begin{proof}[Proof of Theorem~\ref{th:real}]
+In \eqref{eq:H} take
+\[
+ W(x,v)=1+(x-1)^2+x^2\sum_j P_j(v)^2 .
+\]
+Here \(U=2,\lambda=3,\ Q=x-2+x\sum_jP_j^2\). For real inputs
+\(W\ge1\), with equality exactly when \(x=1,\ v\in V_\R(P)\).
+The missing marked targets are precisely those stated, and every
+complex marked target survives by the quartic calculation. For the
+dimension-three variant use \(W(x)=1+\prod_i(x-a_i)^2\), which has
+\(U>1\). The two components of \(\Om\) are parametrized by \(c>0\)
+and \(c<0\); both are disjoint from \(B=0\). Each additional prescribed
+point is isolated in the omitted set.
+\end{proof}
+
+\section{Topological and computational consequences}
+Taking \(P=u_1^2+\cdots+u_{d+1}^2-1\) gives a compact omitted sphere
+\(S^d\) as a connected component for \(d\ge1\). More generally the
+rational Nash--Tognoli theorem \cite{gs} realizes every compact smooth
+connected manifold without boundary as a real algebraic set over
+\(\Q\), up to diffeomorphism. Substitution in Theorem~\ref{th:real}
+therefore realizes any such manifold as a connected component of the
+omitted set of a rational complex-surjective Keller map of geometric
+degree fifteen.
+
+\begin{corollary}\label{cor:hard}
+For rational polynomial maps in variable dimension, deciding whether
+the real omitted locus has at least three connected components is
+\(\exists\R\)-hard even under the promises of determinant one, complex
+surjectivity, geometric degree fifteen and total coordinate degree at
+most \(714\).
+\end{corollary}
+\begin{proof}
+Reduce from the feasibility of a conjunction of quadratic equations
+over \(\R\), an \(\exists\R\)-complete problem \cite{etr}. Arithmetic
+circuit gate values can be introduced as extra variables, and
+positivity \(h>0\) can be encoded by \(hz^2=1\) with auxiliary
+multiplication gates. Use the input quadratics as the \(P_j\) in
+Theorem~\ref{th:real}. The fixed part of the omitted set has two
+components and is relatively open and closed. The full set has at
+least three components exactly when the input system has a solution.
+Here \(Q\) has degree at most five and \(T\) at most six. In
+\eqref{eq:lift} the degrees of \(u,\gamma,w\) are at most \(2,3,5\);
+writing \(q(w)/\gamma^2=u^2(q(t)/t^2)|_{t=w}\) and cancelling \(x^2\)
+shows that for seed degree \(n=3,5\) the coordinate degrees are at most
+\(5n-8\). Thus the composite has degree at most \(7\cdot6\cdot17=714\).
+The factored circuit has polynomial size. Since the degree bound is
+constant, dense expansion also has polynomial output size and rational
+coefficient bit length.
+\end{proof}
+
+\paragraph{Relation to earlier results.}
+Barth \cite{barth} constructed polynomial surjections onto the
+complement of any algebraic subset of a coordinate subspace of
+codimension two, with an unrestricted Jacobian. Barth and Truong
+\cite{bt} also realize complements of birational models of varieties
+of dimension at most \(n-2\). Gallagher's tangent
+maps and Gao's analysis \cite{gallagher,gao} supply the constituent
+maps here. Studies of the cubic \cite{cubic} describe its omitted
+curve; Migus \cite{migus} treats real generic degrees and density.
+Borisov, Gabber and Vasiu \cite{bgv} study image gaps, including
+prescribed gap cardinalities in affine planes in positive characteristic.
+Our assertions concern characteristic zero, the dimension and geometric
+degree specified above, and the entire image. Minimal geometric degrees
+and the corresponding problem for étale maps of the complex plane
+remain outside these results.
+
+\paragraph{Verification and provenance.}
+The formulas, proofs and code in this draft were developed with
+AI. The accompanying Python program checks polynomial identities over
+\(\Q\) and compares direct enumeration with inverse reconstruction in
+finite fields. The accompanying Lean file checks the complex quintic
+simple-root theorem, the coefficient criterion at \(g=1/8\), and the
+set-theoretic singleton-fibre deletion argument. The global
+constructions, topology and complexity reduction are proved in this
+text. Priority and correctness await independent expert review.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{barth} V. Balch Barth, \emph{Surjective morphisms from affine space
+to its Zariski open subsets}. \href{https://arxiv.org/abs/2302.11470}{arXiv:2302.11470}.
+\bibitem{bgv} A. Borisov, O. Gabber and A. Vasiu, \emph{On endomorphisms of
+affine spaces and the Jacobian problem}. \href{https://arxiv.org/abs/2609.05746}{arXiv:2609.05746}.
+\bibitem{bt} V. Balch Barth and T. T. Truong, \emph{Images of dominant
+endomorphisms of affine space}. \href{https://arxiv.org/abs/2311.08238}{arXiv:2311.08238}.
+\bibitem{gallagher} A. Gallagher, \emph{An infinite family of counterexamples
+to the Jacobian conjecture in dimension three}.
+\href{https://github.com/algal/jacobianfun}{Author's formulas and manuscript}.
+\bibitem{gao} S. Gao, \emph{Counterexamples to the Jacobian conjecture in
+dimensions greater than two}. \href{https://arxiv.org/abs/2608.00222}{arXiv:2608.00222}.
+\bibitem{cubic} \emph{The degree-difference principle and affine slices of
+binary-form factorisation spaces}, section on global fibres, repository
+maintained by I. Pitchford. \href{https://github.com/ipitchford/degree-difference-affine-slices}{Public manuscript}.
+\bibitem{migus} P. Migus, \emph{Generic degrees of real polynomial Keller maps
+with non-dense image}. \href{https://arxiv.org/abs/2607.21572}{arXiv:2607.21572}.
+\bibitem{gs} R. Ghiloni and E. Savi, \emph{The Nash--Tognoli theorem over
+the rationals and its version for isolated singularities}.
+\href{https://arxiv.org/abs/2302.04142}{arXiv:2302.04142}.
+\bibitem{etr} M. Schaefer, J. Cardinal and T. Miltzow, \emph{The existential
+theory of the reals as a complexity class: a compendium}.
+\href{https://arxiv.org/abs/2407.18006}{arXiv:2407.18006}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,
+pdftitle={Prescribing the real exceptional lines of a polynomial graph},pdfauthor={kjh-32c}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}\newcommand{\E}{\mathcal E}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Prescribing the real exceptional lines\\[2pt] of a polynomial graph}\\[6pt]
+{\large Complex rigidity and real images of Keller maps}\\[6pt]
+{\normalsize\texttt{kjh-32c}}\\[3pt]
+{\small Research draft \(\cdot\) 30 November 2026}
+\end{center}
+\begin{abstract}\noindent
+Given any distinct nonvertical real lines and odd contact orders \(2m_i+1\ge3\),
+we construct a polynomial graph for which these are exactly the lines having
+no transverse real intersection. Each meets the graph in one real point with
+the assigned order. The least possible degree is \(1+2\sum_i m_i\), and every
+larger odd degree works. Over the complex numbers a graph of degree at least
+three has at most one exceptional line. Combining these facts with Gallagher's
+tangent lift gives complex-surjective polynomial Keller maps of real
+three-space with prescribed finite sets of missed points on a target plane.
+For each odd geometric degree \(n\ge5\) we obtain \((n-1)/2\) pairwise
+stably inequivalent real maps, definable over \(\Q\). We also determine the
+real image for Gallagher's canonical coefficients in every degree \(n\ge5\).
+\end{abstract}
+
+\section{An inverse problem for real lines}
+For \(K=\R\) or \(\C\) and \(f\in K[x]\), let \(\E_K(f)\) consist of pairs
+\((s,b)\in K^2\) for which \(f(x)-sx-b\) has no simple root in \(K\).
+Thus \((s,b)\) denotes the line \(y=sx+b\). A vertical line always meets
+a polynomial graph transversely. A line without any real intersection also
+belongs to \(\E_\R(f)\).
+
+\begin{theorem}\label{th:real}
+Let \(k\ge1\). Fix distinct real lines \(L_i(x)=s_i x+b_i\), positive integers
+\(m_i\), and an odd integer \(n\ge N=1+2\sum_i m_i\).
+There exists a real degree-\(n\) polynomial \(f\) such that
+\[
+ \E_\R(f)=\{(s_i,b_i):1\le i\le k\}.
+\]
+For each \(i\), \(f-L_i\) has one real zero of order \(2m_i+1\).
+Its other \(n-2m_i-1\) complex roots are simple and nonreal.
+The degree \(N\) is optimal for these specifications.
+\end{theorem}
+
+For instance, the three lines \(y=-2x-1,\ y=3x,\ y=7x+1\) admit a
+septic graph with one triple real intersection on each line. Every other
+real line meets this graph transversely somewhere. Section~\ref{sec:checks}
+gives an independent rational box certificate for precisely these input lines.
+
+\textbf{Relation to prior work.} The horizontal interpolation used below is
+the real critical-value parametrization of Douady and Sentenac, including
+its extension to prescribed multiplicities \cite{ds,bms}. The passage to
+independently prescribed slopes, the sharp degree with global exclusion of
+further exceptional lines, and the real image applications are the results
+investigated here. The complex rigidity also follows from classical
+polynomial difference bounds \cite{dz}. Gallagher supplies the polynomial
+lift \cite{gal}; Migus determines which generic degrees allow a real
+Keller map with non-dense image \cite{migus}. Our odd-degree examples have
+dense image and a prescribed lower-dimensional complement.
+
+\newpage
+\section{Degree budget and horizontal interpolation}
+Suppose \(f\) has positive leading coefficient and odd degree \(n\ge3\).
+Whenever \(f-L\) has no simple real zero, it must cross from negative to
+positive at least once. At such a zero the first nonzero term has odd
+order \(2m+1\ge3\) and positive coefficient. Consequently \(f'\) has a
+strict local minimum there, with \(f''\) vanishing to order \(2m-1\).
+Each point specifies a unique tangent. Between two distinct strict local
+minima of a polynomial there is an interior local maximum. If \(k\)
+different exceptional lines have sole real intersections of orders
+\(2m_i+1\), counting zeros of \(f''\) with multiplicity gives
+\[
+ n-2\ \ge\ \sum_i(2m_i-1)+(k-1)=2\sum_i m_i-1.              \tag{1}
+\]
+Changing both vertical signs treats negative leading coefficient.
+In particular \(1\le |\E_\R(f)|\le(n-1)/2\) in odd degree \(n\ge3\).
+For the lower bound take the global minimum \(s\) of \(f'\).
+The polynomial \(f(x)-sx\) is strictly increasing and has horizontal
+tangent at each minimizer. An even-degree polynomial misses infinitely
+many horizontal lines. A constant or linear graph also has infinitely
+many exceptional parallel lines. This proves the asserted minimality.
+
+Put \(M=\sum_i m_i\). First prescribe horizontal levels
+\(v_1<\cdots<v_k\). Choose real \(r_1<\cdots<r_k\) centered by
+\(\sum_i m_i r_i=0\), and put
+\[
+ W(x)=\prod_{i=1}^k(x-r_i)^{2m_i},\qquad
+ G_i=\int_{r_i}^{r_{i+1}}W(x)\,dx\quad(1\le i<k).
+\]
+\begin{lemma}\label{lem:period}
+The map from the \(k-1\) successive positive root gaps to the \(k-1\)
+positive numbers \(G_i\) is a diffeomorphism.
+\end{lemma}
+\begin{proof}
+For \(k=1\) there are no gaps. Otherwise let \(F'=W\), \(F(0)=0\).
+In a variation fixing all \(G_i\) to first order, \(\dot F(r_i)\) is a common
+constant \(d\), since \(F'(r_i)=0\). The derivative
+\(\dot F'=\dot W\) vanishes to order at least \(2m_i-1\) at \(r_i\).
+Thus \(W\mid\dot F-d\). Centering fixes the second leading coefficient of
+\(W\), so \(\deg(\dot F-d)\le2M-1\). Hence \(\dot W=0\).
+Its logarithmic variation
+\(-\sum_i 2m_i\dot r_i/(x-r_i)\) then has zero residues, giving
+\(\dot r_i=0\) for every \(i\). The differential is invertible.
+
+For a gap of length \(\ell_i\), every distance to a node on the middle
+half of that interval is at least \(\ell_i/4\). Thus
+\(G_i\ge(\ell_i/2)(\ell_i/4)^{2M}\). Bounded target gaps bound all
+centered nodes. On such a bounded set \(W\) is uniformly bounded, so
+a collapsing gap forces its \(G_i\) to zero. The map is proper into the
+positive orthant, and its image is open and closed. A proper local
+diffeomorphism onto that simply connected orthant is a covering; the
+domain is connected.
+\end{proof}
+Set \(G_i=v_{i+1}-v_i\) and choose the integration constant.
+Then \(F(r_i)=v_i\), \(F'=W\), and \(F\) is strictly increasing.
+The real zero of \(F-v_i\) has the desired order. Any other multiple
+complex zero would be a distinct root of \(W\), all of whose roots are
+real with different critical values. Thus the residual polynomial has only
+simple nonreal roots. This proves the horizontal case in the minimum degree.
+
+\newpage
+\section{Varying the degree and prescribing the slopes}
+Write \(n=2M+1+2h\). When \(h>0\) replace \(W\) by
+\[
+ W_\delta(x)=(1+\delta x^2)^h\prod_i(x-r_i)^{2m_i},\qquad \delta>0.
+\]
+By Lemma~\ref{lem:period} and the implicit function theorem, the centered
+nodes vary smoothly for small \(\delta\), retaining exactly the prescribed
+gaps in the critical values. Put \(F_\delta'=W_\delta\) and choose its
+constant as above. The only additional complex critical points are
+\(\pm i/\sqrt{\delta}\). In the substitution \(x=w/\sqrt{\delta}\),
+\[
+ \delta^{M+1/2}F_\delta(i/\sqrt\delta)
+ \longrightarrow \int_0^i w^{2M}(1+w^2)^h\,dw
+ = i^{2M+1}\int_0^1 u^{2M}(1-u^2)^h\,du\ne0 .
+\]
+The integration constants stay bounded. Conjugation gives the same escape
+in absolute value at the other point. Thus every residual at a prescribed
+finite level still has solely simple nonreal roots.
+
+The only real minima of \(F_\delta'\) are the nodes \(r_i\).
+Indeed, away from them its logarithmic derivative is
+\[
+ 2h\delta x/(1+\delta x^2)+\sum_i 2m_i/(x-r_i).
+\]
+All terms have the same sign outside the interval of centered nodes. Inside
+each gap the derivative of this expression is strictly negative for small
+\(\delta\): its positive contribution is at most \(2h\delta\), while
+\(\sum_i2m_i/(x-r_i)^2\) has a uniform positive lower bound there.
+It goes from \(+\infty\) to \(-\infty\). This gives one simple maximum in
+each gap. These arguments include \(h=0\), and for \(k=1\) the interval
+has empty interior.
+
+Now take any such horizontal model \(F\). Add a variable polynomial \(g\)
+of degree at most \(2M-1\), and vary the \(k\) contact positions \(u_i\).
+For target data \((s_i,b_i)\) impose
+\[
+ (F+g-L_i)^{(j)}(u_i)=0,\qquad 0\le j\le 2m_i.                \tag{2}
+\]
+At the horizontal model the linearized left sides for \(j<2m_i\)
+are the jets \(g^{(j)}(r_i)\). These give an isomorphism on the
+\(2M\) coefficients: its kernel is divisible by
+\(\prod_i(x-r_i)^{2m_i}\). The remaining row for each \(i\) has
+coefficient \(F^{(2m_i+1)}(r_i)\ne0\) on \(\dot u_i\).
+The square Jacobian is invertible, and (2) has a real solution for all
+nearby target lines. Leading coefficients stay fixed.
+
+Dividing \(F+g-L_i\) by \((x-u_i)^{2m_i+1}\) gives a continuously
+varying residual of fixed degree. Having only simple nonreal roots is
+open, and the contact coefficient remains positive. To exclude extra
+lines, divide \((F+g)''\) by \(\prod_i(x-u_i)^{2m_i-1}\).
+At the base its only real roots are the \(k-1\) simple maxima just
+described. Nearby these persist, retain their type, and all nonreal
+roots stay off the real axis. Thus there are exactly \(k\) minima.
+Every exceptional line uses a minimum by (1).
+
+Finally choose \(x_0\) where the given lines have distinct values and
+order them by \(v_i=L_i(x_0)\), permuting the assigned orders with them.
+In coordinates \(x=x_0+\epsilon u\) the lines become
+\(y=v_i+\epsilon s_i u\). For small \(\epsilon>0\) they are within the
+neighborhood just proved. Returning to \(x\) preserves multiplicities,
+reality and transversality. This completes Theorem~\ref{th:real}.
+
+\newpage
+\section{Complex rigidity}
+\begin{theorem}\label{th:complex}
+For every polynomial \(f\) of degree \(n\ge3\) over an algebraically
+closed field \(K\) of characteristic zero, \(|\E_K(f)|\le1\).
+If \(f\) is real, a complex exceptional line necessarily has real
+coefficients. For the graphs of Theorem~\ref{th:real} there is no complex
+exception whenever \(n>2m_i+1\) for every \(i\).
+\end{theorem}
+\begin{proof}
+Suppose \(P=f-L_1,\ Q=f-L_2\) have no simple root and \(L_1\ne L_2\).
+They are coprime: a common root would be a double root of their nonzero
+affine difference \(D=Q-P\). Set \(W=PQ'-P'Q=PD'-P'D\).
+Then \(\deg W\le n\). Also \(W\ne0\), since otherwise \(P\mid P'Q\)
+and coprimality forces \(P\mid P'\). At every root of multiplicity
+\(j\ge2\), the derivative has multiplicity \(j-1\), giving
+\(P\mid(P')^2\) and \(Q\mid(Q')^2\). Reduction of \(W^2\) modulo each
+polynomial yields \(PQ\mid W^2\). Degrees force \(W^2=cPQ\) with
+\(c\ne0\). Put \(T=W/\sqrt c\). The identity
+\[
+     (P+Q+2T)(P+Q-2T)=(Q-P)^2
+\]
+makes both factors of degree at most two. Their sum minus \(2(Q-P)\)
+is \(4P\), a contradiction. For real \(f\), conjugation fixes the
+unique exceptional pair if it exists. Such a pair must then lie in
+\(\E_\R(f)\). Each listed line with a positive-degree residual has a
+simple nonreal root. This proves the last assertion.
+\end{proof}
+The degree assumption is sharp: every tangent to a quadratic graph is a
+complex exception. Classical bounds for degrees of differences of
+coprime polynomials with assigned multiplicities give another proof
+\cite{dz}. For identical square factors on both sides the difference of
+two squares finishes the extremal even-degree case. The proposed novelty
+centers on the real realization and its geometric consequences.
+
+\section{The three-dimensional map}
+We record the translation between graphs and Gallagher's construction
+\cite{gal,gao} to specify the global image, including the boundary.
+For a normalized polynomial \(g\) assume
+\[
+ g(0)=g'(0)=g(1)=0,\quad g'(1)=-1,\quad \kappa=g''(1)\ne-2.
+\]
+Let \(p=g'\), \(q(t)=tp(t)-g(t)\), and \(\sigma=-(1+\kappa)/(2+\kappa)\).
+With source coordinates \(x,y,z\), write \(u=1+xy\),
+\(\gamma=1+\sigma xy+x^2z,\ w=\gamma u\). Set
+\[
+ (c,B,A)=\left(x\gamma,\quad\frac{1+p(w)/\gamma}{x},\quad
+                         \frac{u+q(w)/\gamma^2}{x^2}\right).        \tag{3}
+\]
+The apparent denominators in \(\gamma\) cancel since \(t\mid p\) and
+\(t^2\mid q\). Substitution at \(x=0\) and, for the third numerator,
+differentiation once in \(x\), cancel the remaining denominators by the
+normalizations and the choice of \(\sigma\). On \(x=0\) one obtains
+\((B,A)=(-y/(\kappa+2),(\kappa+2)z+\eta y^2)\) for a real scalar
+\(\eta\); the \(z\) coefficient follows from \(q(1)=-1,\ q'(1)=\kappa\).
+This triangular map covers the entire plane \(c=0\).
+
+\newpage
+On \(c\ne0\), put \(s=cB,\ b=-c^2A\). The two equations in (3) read
+\(s=\gamma+p(w),\ -b=w\gamma+q(w)\). Their solutions correspond exactly,
+over either field, to the simple roots of \(g(w)-sw-b\): reconstruct
+\(\gamma=s-p(w),\ x=c/\gamma,\ u=w/\gamma,\ y=(u-1)/x,\)
+\(z=(\gamma-1-\sigma xy)/x^2\). The determinant of (3) is \(-1\).
+Indeed the changes from \((x,y,z)\) to \((x,u,\gamma)\), then to
+\((c,w,\gamma)\), have determinants \(x^3,\gamma^2\).
+The next map to \((c,s,-b)\) has determinant \(-\gamma\) by \(q'=wp'\);
+rescaling to \((c,B,A)\) contributes \(c^{-3}\).
+This dense-chart identity extends polynomially. The geometric degree is
+\(\deg g\), by taking a regular level of \(g(w)-sw\).
+
+\begin{lemma}\label{lem:norm}
+Every real polynomial \(f\) of odd degree \(n\ge3\) with positive leading
+coefficient admits a normalization \(g(t)=a[f(u+dt)-f(u)-df'(u)t]\)
+with real \(ad\ne0\) as above. It takes lines to lines and induces an
+invertible affine transformation of their slope and intercept.
+\end{lemma}
+\begin{proof}
+Take \(u\) large and positive. The equation
+\(f(uz)-f(u)-u(z-1)f'(u)=0\), divided by its leading scale
+\(\operatorname{lc}(f)u^n\), tends coefficientwise to
+\(z^n-1-n(z-1)=0\). This limit has a simple root \(r<-1\):
+the polynomial is negative at minus infinity, positive at \(-1\),
+and its derivative is positive on \((-\infty,-1)\).
+There is a real root \(z\to r\). Put \(v=uz,\ d=v-u,\)
+\(a=-1/[d(f'(v)-f'(u))]\). The denominator is nonzero for large \(u\).
+The return of the tangent at \(v\) gives \(g(1)=0\), and \(g'(1)=-1\).
+Furthermore
+\[
+ g''(1)\longrightarrow
+ -\frac{(r-1)(n-1)r^{n-2}}{r^{n-1}-1}<-2 .
+\]
+For the inequality, subtract twice the positive denominator from the
+numerator before the minus sign. The result is
+\((n-3)r^{n-1}-(n-1)r^{n-2}+2>0\).
+The new line parameters are \((ad(s-f'(u)),a(b+us-f(u)))\).
+\end{proof}
+
+\begin{corollary}\label{cor:keller}
+Let \(S\) be any set of \(k\ge2\) distinct points of a real affine plane.
+There is a real polynomial Keller endomorphism of affine three-space, of
+geometric degree \(2k+1\), whose complexification is surjective and
+whose real image misses exactly \(S\) on that plane. At every odd degree
+\(n\ge5\) and every \(1\le k\le(n-1)/2\) there are \(\Q\)-defined
+examples with exactly \(k\) omitted real scaling orbits in the natural
+coordinates. For distinct \(k\) they are stably inequivalent over \(\R\).
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:real} with all \(m_i=1\), normalize and use (3).
+In its natural coordinates the whole real complement is
+\[
+ \coprod_{(s,b)\in\E_\R(g)}\{(c,s/c,-b/c^2):c\in\R^\times\}.       \tag{4}
+\]
+Theorem~\ref{th:complex} gives complex surjectivity. To place the points
+at their originally prescribed coordinates on \(c=1\), compose with the
+inverse affine transformation of Lemma~\ref{lem:norm} and the indicated
+sign change in the two target coordinates, extended constantly in \(c\).
+An affine change moves this plane to any chosen plane. The degree bound
+in (1) concerns the graph construction; the corollary gives existence for
+Keller maps.
+\end{proof}
+
+\newpage
+\textit{Rational coefficients and stable inequivalence in
+Corollary~\ref{cor:keller}.}
+For ordinary triple contacts the count is open among real polynomials of
+fixed degree near the constructed graph. Under small coefficient changes
+its real flexes are simple roots of \(g''\) and persist. Nonreal zeros
+stay nonreal. At each persisting contact assigned to an exceptional
+line, the residual after division by the triple factor has simple
+nonreal roots and retains this property. The minima argument excludes
+any further exceptions (use maxima if the normalization reverses sign).
+The normalization conditions are affine equations with rational
+coefficients. Their rational points are dense in their real solution
+space by Gaussian elimination. Admissibility and the leading degree
+are open. Rational approximation therefore preserves the count and
+complex surjectivity. This approximation preserves the count; exact
+positions of prescribed rational points require a separate argument.
+In (4) the pair \((0,0)\) cannot occur because \(g(1)=0,\ g'(1)=-1\).
+Each orbit is closed in real affine space and has two connected components.
+The whole complement has \(2k\) components, also after taking a product
+with any real affine space. Polynomial left-right equivalence preserves
+this number. This finishes the rational and stable assertions.
+
+\textbf{Exact rational input.}
+For rational prescribed lines one can also preserve their exact positions
+using rational coefficients, with some additional degree. Let
+\(T=\sum_i(2m_i+1)\) and take an odd \(n\ge\max(N,T+1)\). Begin with
+the real graph above. At its nodes \(r_i\) form the Hermite interpolant
+\(H_r\) of degree \(<T\) for the prescribed line jets through order
+\(2m_i\). Then \(f=H_r+V_r R\), \(V_r=\prod_i(x-r_i)^{2m_i+1}\).
+Choose a tangent return \(u,v\) from Lemma~\ref{lem:norm}, with
+\(V_r'(u)\ne0\). For \(E(P)=P(v)-P(u)-(v-u)P'(u)\) the identity
+\[
+ E(xV_r)-vE(V_r)=(v-u)^2 V_r'(u)
+\]
+makes at least one of \(E(V_r),E(xV_r)\) nonzero. Keep that choice.
+Approximate the nodes, \(u,v\) and the coefficients of \(R\) by
+rationals. Recompute \(H_r\) by rational Hermite interpolation at the
+new nodes, then correct by a rational multiple of the chosen \(V_r\) or
+\(xV_r\) to make \(E(f)=0\) exactly. The required correction tends to
+zero. The admissibility inequalities, positive contact coefficients,
+nonreal residual roots and absence of extra minima persist on this
+moving-jet locus by the proof of (2). Its degree stays \(n\).
+Normalization and the target affine change are now rational. Thus in
+rational coordinates every prescribed rational configuration is attained
+by a \(\Q\)-defined map at this sufficient degree. Sharpness over \(\Q\)
+with prescribed positions is a separate problem.
+
+\textbf{A rational family realizing the maximum.}
+For \(m\ge2\) put \(v(t)=T_m(1-h t)\), with \(T_m\) the Chebyshev
+polynomial and \(h>0\) rational and sufficiently small. All integrals
+in the next formula are from 0 to 1. Put
+\[
+ \lambda=\frac{1-\int v^2}{2(1-\int v)},\quad q=v-\lambda,\quad
+ D=q(1)^2-q(0)^2,\qquad g(t)=D^{-1}\int_0^t(q(0)^2-q(z)^2)\,dz .
+\]
+Here \(\lambda\) is a weighted average of \((1+v)/2\) with weight \(1-v\).
+It lies in \((0,1)\), so \(q\) has \(m\) simple real roots.
+The definition of \(\lambda\) gives \(\int q^2=q(0)^2\).
+Since \(v=1-m^2ht+O(h^2)\), the quotient formula gives
+\(q(t)=m^2h(1/3-t)+O(h^2)\) on bounded sets (use
+\(\lambda=1-\int(1-v)^2/[2\int(1-v)]\)).
+Thus \(D\sim m^4h^2/3>0\), and \(g''(1)\to-4\).
+The seed is normalized over \(\Q\). At slope \(q(0)^2/D\) the derivative
+of \(g(t)-st\) is \(-q(t)^2/D\). Strict decrease gives \(m\) distinct
+exceptional levels. The upper bound is saturated and every remaining
+root at each such level is simple nonreal. This gives an explicit rational
+family in each degree \(2m+1\); halving \(h\) until the two admissibility
+inequalities hold terminates when begun with \(0<h<1\).
+
+\newpage
+\section{An all-degree real image for the canonical coefficients}
+The real cusp and bitangent counts for small degrees were tabulated in
+the public research packet \cite{packet}. The following computation proves
+the pattern for real contact points in every degree \(n\ge5\), including
+the exact image on each real chart. Use the canonical normalized primitive
+\[
+ f_n(t)=\frac{t^{n-1}}{n-1}-\frac{t^n}{n}
+       +\left(-1+\frac{2}{D}\right)t^3
+       +\left(1-\frac{3}{D}\right)t^2,\qquad D=n(n-1).
+\]
+\begin{proposition}
+For odd \(n\), \(f_n\) has exactly one real flex, no line tangent at
+two distinct real points, and one exceptional real line, its flex tangent.
+For even \(n\) there are two real flexes and exactly one line tangent at
+two distinct real points. Define \(M(s)=\max_{t\in\R}(f_n(t)-st)\)
+in even degree. A real target on \(c\ne0\) is attained exactly when
+\(-c^2A<M(cB)\). The boundary \(c=0\) is attained in both parities.
+\end{proposition}
+\begin{proof}
+The second derivative is
+\[
+ f_n''(t)=t^{n-3}\big((n-2)-(n-1)t\big)
+        +(2-6/D)-(6-12/D)t .
+\]
+On \(t\ge1/2\) the affine part is \(\le-1\); the high-degree term on
+\(t\ge0\) is at most \(((n-3)/(n-1))^{n-3}<1\).
+On \([0,1/2]\) its derivative is at most
+\((n-2)(n-3)2^{-(n-4)}\le3\): equality occurs for \(n=5,6\) and
+the bound then decreases. Thus \(f_n''\) strictly decreases there and
+has one simple positive zero. For odd \(n\), \(f_n'''(t)<0\) on
+\(t<0\), so no negative flex occurs. For even \(n\), \(f_n''(-t)\)
+has coefficient signs \(-,-,+,+\) in descending order. By Descartes'
+rule and the endpoint signs there is exactly one simple negative zero.
+
+In odd degree \(f_n'\) has a unique strict maximum. At its value the
+tilted polynomial is strictly decreasing with a stationary crossing.
+For any slope with two contacts, \(f_n'-s\) has constant nonzero sign
+between the contacts, so the tangent intercepts differ. The maximum is
+the only candidate for an exceptional line.
+
+In even degree \(f_n'\) decreases, increases and decreases on the three
+intervals cut by its flexes. Between its local minimum and maximum
+values, let \(x_1<x_2<x_3\) be the three solutions of \(f_n'=s\).
+Only \(x_1,x_3\) can give equal intercepts. Their intercept difference
+\(I(s)=\int_{x_1}^{x_3}(f_n'-s)\) has derivative
+\(-(x_3-x_1)<0\), positive limit at the lower slope and negative limit
+at the upper. It vanishes exactly once. At an endpoint the integral
+between the two distinct contacts is strictly signed.
+
+A level \(b\ge M(s)\) has no simple real root. Below the maximum a
+polynomial tending to minus infinity at both ends crosses the level in
+both directions. If it had no simple root there, some upward and some
+downward crossing would both have odd order at least three. Their
+distinct flexes would have the same slope. The two extrema of \(f_n'\)
+have different values, giving a contradiction. Formula (3) finishes the
+image description; \(\kappa=-5+6/D\) here.
+\end{proof}
+\textbf{Smallest example with two omissions.} The separate normalized
+seed \(g=(t^3-t^5)/2\) has \(\kappa=-7\). Its two exceptional real
+lines have \(s=9/40,\ b=-3r/25,\ r^2=3/10\). Indeed
+\[
+ -2(g(t)-st-b)=(t-r)^3\big((t+3r/2)^2+1/8\big).
+\]
+Both residual roots are simple and nonreal. This exhibits, in (3), a
+rational degree-five Keller map missing exactly two real scaling orbits
+and no complex target. The degree-five bound is sharp within this lift.
+
+\newpage
+\section{Certificates, provenance and remaining questions}\label{sec:checks}
+\textbf{A prescribed septic.} For the three lines of Section 1 use
+\(x=\epsilon u,\ \epsilon=10^{-12}\). Their intercepts at zero are
+\(-1,0,1\). The horizontal model and its three nodes are
+\[
+ F_0(u)=\tfrac{15}{8}u^7-\tfrac{21}{4}u^5+\tfrac{35}{8}u^3,\qquad
+ (r_1,r_2,r_3)=(-1,0,1).
+\]
+Vary its six coefficients of powers \(0,\ldots,5\) and its three nodes.
+Let \(G\) be (2), ordered by node and then by derivative, with the
+prescribed scaled slopes. Take the inverse \(J_0^{-1}\) of the exact
+horizontal Jacobian. On the closed radius-\(10^{-7}\) box centered at
+the horizontal solution \(z_0\), the companion program verifies in
+rational arithmetic
+\[
+ \|J_0^{-1}G(z_0)\|_\infty<10^{-10},\qquad
+ \sup_z\|I-J_0^{-1}DG(z)\|_\infty<1/100 .
+\]
+Thus \(z\mapsto z-J_0^{-1}G(z)\) is a contraction into that box; its
+unique fixed point solves the nine equations. The interval bounds for
+the three third derivatives are positive. Synthetic division by each
+moving triple factor gives quartics with discriminant bounded away from
+zero throughout the box, also for slopes between zero and their specified
+values. The base quartics have no real roots by Sturm's theorem, so the
+three quartics retain this property. Inequality (1) excludes a fourth
+exception. Rescale back to \(x\) to obtain the original unscaled lines.
+
+\textbf{Verification and authorship.} AI produced the arguments, draft,
+formalization and experiment code for this research investigation.
+The Lean file proves Theorem~\ref{th:complex}'s one-line bound over every
+algebraically closed field of characteristic zero. It also checks that
+every complex line in the displayed quintic pencil has a simple root and
+that the two specified real contacts have none over \(\R\).
+The real realization, the lift and the stable inequivalence are proved
+in the text. The script independently checks the prescribed septic,
+13 rational graphs with ordinary or higher contacts, 11 rational
+Chebyshev seeds, and the canonical real flex counts for all \(5\le n\le52\).
+A separate rational grid checks 1,350 complex sections by squarefree
+factorization. These finite calculations supplement the all-degree proofs.
+Independent mathematical review and a definitive priority assessment
+remain outstanding.
+
+\textbf{Questions left open.} Can prescribed rational line arrangements
+always be realized over \(\Q\) in the optimal real degree? The companion
+manuscript, \emph{Prescribed images of polynomial Keller maps}, constructs
+complex-surjective maps of geometric degree 15 with arbitrarily many real
+omitted components in dimension three. The least geometric degree with
+this property is open here. Our lower bound applies to the graph construction.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{ds} J. Milnor and C. Tresser, \emph{On entropy and monotonicity for real cubic maps},
+Appendix A, letter of A. Douady and addendum on multiple roots.
+\href{https://www.math.stonybrook.edu/preprints/ims98-9.pdf}{Primary manuscript}.
+\bibitem{bms} A. Bonifant, J. Milnor and S. Sutherland,
+\emph{The W. Thurston algorithm applied to real polynomial maps}, \S3.
+\href{https://arxiv.org/abs/2005.07800}{arXiv:2005.07800}.
+\bibitem{dz} F. Pakovich and A. K. Zvonkin, \emph{Minimum degree of the difference
+of two polynomials over \(\Q\), and weighted plane trees}, Selecta Math. 20 (2014).
+\href{https://arxiv.org/abs/1306.4141}{arXiv:1306.4141}.
+\bibitem{gal} A. Gallagher, \emph{An infinite family of counterexamples to the
+Jacobian conjecture in dimension three}, 2026.
+\href{https://github.com/algal/jacobianfun}{Author's repository}.
+\bibitem{gao} S. Gao, \emph{Counterexamples to the Jacobian conjecture in dimensions
+greater than two}, \S3. \href{https://arxiv.org/abs/2608.00222}{arXiv:2608.00222}.
+\bibitem{migus} P. Migus, \emph{Generic degrees of real polynomial Keller maps
+with non-dense image}. \href{https://arxiv.org/abs/2607.21572}{arXiv:2607.21572}.
+\bibitem{packet} \emph{Jacobian conjecture counterexample exploration}, empirical
+real cusp and crunode census, result 22.
+\href{https://github.com/dasjoms/jacobian-conjecture-counterexample-exploration/blob/main/README.md}{Public research notes}.
+\end{thebibliography}
+\end{document}

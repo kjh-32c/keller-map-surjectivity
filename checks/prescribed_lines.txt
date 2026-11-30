@@ -1,0 +1,8 @@
+Rational degree-seven example, three distinct slopes: [(-1/2400, -88091/420000), (0, 0), (-1/375, 116077/26250)]
+13 rational graphs, degrees 3..17: exact contacts, real-root exclusions, squarefree residuals and flex counts passed.
+Prescribed lines y=-2x-1, 3x, 7x+1: 9-dimensional rational contraction certificate passed.
+Box radius 10^-7; Newton displacement < 10^-10; contraction < 1/100; three quartic discriminants exclude zero. All quartics have zero real roots.
+Gallagher coefficients in degrees 5..52: 48 exact Sturm counts agree with the all-degree real theorem.
+11 explicit rational Chebyshev seeds in degrees 5..25: normalization, admissibility, square identity and all real contact roots confirmed.
+Quintic f=(x^3-x^5)/2: both omitted real curves and the constant determinant -1 certified.
+Complex counterexample search: 1350 exact affine sections, 8 exceptional incidences; no coefficient slice had two.
